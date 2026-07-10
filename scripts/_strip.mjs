@@ -1,0 +1,14 @@
+import { chromium } from "playwright";
+const b = await chromium.launch();
+const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+await p.goto("http://localhost:3000/", { waitUntil: "networkidle" });
+const el = p.locator("text=More stays nearby").first();
+await el.scrollIntoViewIfNeeded();
+await p.waitForTimeout(400);
+let box = await el.boundingBox();
+await p.screenshot({ path: "scripts/_strip1.png", clip: { x: box.x - 20, y: box.y - 20, width: 1250, height: 340 } });
+await p.getByRole("button", { name: "Next stays" }).click();
+await p.waitForTimeout(700);
+await p.screenshot({ path: "scripts/_strip2.png", clip: { x: box.x - 20, y: box.y - 20, width: 1250, height: 340 } });
+console.log("ok");
+await b.close();

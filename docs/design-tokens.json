@@ -1,0 +1,124 @@
+{
+  "_meta": {
+    "source": "Verified against the live reference with devtools numbers and matched-viewport Playwright screenshots.",
+    "confidence": "HIGH — this file is ground truth; update it before changing any value in code (see CLAUDE.md).",
+    "scope": "All three views: Listing Page, Photo Tour, Lightbox."
+  },
+  "colors": {
+    "text": {
+      "primary": "#222222 (rgb(34,34,34))",
+      "secondary": "#6A6A6A",
+      "tertiary_muted": "#B0B0B0",
+      "link_underline": "#222222"
+    },
+    "surface": {
+      "background": "#FFFFFF",
+      "card_background": "#FFFFFF",
+      "subtle_panel": "#F7F7F7",
+      "border_default": "#DDDDDD",
+      "border_light": "#EBEBEB"
+    },
+    "brand": {
+      "logo_pink": "#FF385C",
+      "cta_gradient_start": "#E61E4D",
+      "cta_gradient_end": "#D70466"
+    },
+    "status": {
+      "success_green_icon": "#00A05A",
+      "verified_badge_red": "#FF385C",
+      "unavailable_strikethrough_gray": "#6A6A6A — passes WCAG AA contrast (5.4:1); #B0B0B0 fails (2.16:1). Do not lighten."
+    },
+    "avatar_tints": {
+      "amit_bg": "#E7D7B8",
+      "amit_text": "rgb(193, 133, 42)",
+      "vedant_bg": "#E4DCF5",
+      "vedant_text": "rgb(139, 111, 196)",
+      "shruti_bg": "#F7DCE7",
+      "shruti_text": "#D6539A",
+      "amisha_bg": "#DBE7FA",
+      "amisha_text": "#5B87E0"
+    },
+    "map_illustration": {
+      "water": "#B9E0EC",
+      "land": "#E4EFE0",
+      "accent_circles": "#CFE8CA",
+      "note": "Stylized flat illustration, not real map tiles — built as an inline SVG component (IllustratedMap)."
+    }
+  },
+  "typography": {
+    "font_family": "Montserrat via next/font/google, fallback -apple-system/BlinkMacSystemFont/system-ui/Roboto/'Helvetica Neue'/sans-serif. Airbnb Cereal is proprietary — never embed it.",
+    "root_scale_knob": "html { font-size: 100% } in globals.css — the ONE global scale control; every rem-based size follows it. Pinned px values (nav, search pill) deliberately do NOT scale.",
+    "scale": {
+      "page_title_h1": { "size": "26px", "weight": 600, "line_height": "1.2" },
+      "section_heading_h2": { "size": "22px", "weight": 600, "line_height": "1.25" },
+      "subsection_heading_h3": { "size": "18px", "weight": 600 },
+      "body": { "size": "16px", "weight": 400, "line_height": "1.5" },
+      "secondary_meta": { "size": "14px", "weight": 400, "color": "text.secondary" },
+      "price_display": { "size": "22px", "weight": 600 },
+      "big_rating_display": { "size": "96px (6rem)", "weight": 700 },
+      "photo_tour_room_heading": { "size": "34px", "weight": 700 },
+      "subnav_tabs": { "size": "16px", "weight": 500, "color": "text.primary" }
+    }
+  },
+  "spacing": {
+    "content_max_width": "76rem / 1216px (--container-content)",
+    "page_horizontal_padding": "24px (px-6) inside the centered container",
+    "top_nav": {
+      "height": "88.8px",
+      "padding": "0 80px",
+      "search_pill_height": "48px, absolutely centered in the nav",
+      "search_house_icon": "48x48",
+      "search_button_circle": "32x32",
+      "logo_height": "34px"
+    },
+    "sticky_subnav": {
+      "height": "66px",
+      "container": "same centered max-w-content as the page body",
+      "tab_gap": "32px (gap-8)"
+    },
+    "sidebar_width": "384px",
+    "sidebar_gap_from_content": "80px (gap-x-20)",
+    "section_vertical_gap": "32px",
+    "grid_gap_photo_hero": "8px",
+    "photo_tour": {
+      "section_block": "max-w 900px, centered; photo column max-w 480px, centered in its grid cell",
+      "section_vertical_padding": "12px",
+      "photo_grid_gap": "20px 16px (row/column)",
+      "category_thumb_grid": "8 columns, 12px gap — 'Additional photos' wraps alone to row 2",
+      "category_thumb_aspect": "106/100"
+    },
+    "card_internal_padding": "24px"
+  },
+  "radii": {
+    "photo_grid_images": "12px",
+    "photo_tour_body_photos": "12px",
+    "cards": "12px",
+    "pill_buttons": "9999px (fully rounded — includes both Reserve buttons)",
+    "input_boxes": "8px",
+    "map_container": "12px"
+  },
+  "shadows": {
+    "booking_widget_card": "0 6px 16px rgba(0,0,0,0.08)",
+    "control_buttons": "0 1px 4px rgba(0,0,0,0.18)"
+  },
+  "iconography": {
+    "style": "Mixed by rule: owner-supplied exact SVG paths are inlined verbatim and must never be swapped for lucide lookalikes; lucide-react covers everything the owner hasn't pinned.",
+    "owner_supplied_svgs": [
+      "Guest-favourite laurels (badge, viewBox 0 0 20 32) + laurel PNGs flanking the big 4.95",
+      "Highlights: outdoor entertainment, staying cool (pinwheel), self check-in (door)",
+      "Rating categories: cleanliness (spray), accuracy (check-circle), check-in (key), communication (bubble outline), value (tag) — Location stays lucide MapPin",
+      "Things to know: cancellation (calendar-x), house rules (magnifier-key), safety (shield)",
+      "Host verified badge: check-circle tick, white on pink circle with white ring",
+      "Lightbox back-to-tour: 3x3 dots (lucide Grip matches the reference)"
+    ]
+  },
+  "layout": {
+    "top_nav": "NOT sticky — scrolls away with the page. Full-width, 0 80px padding. Search pill absolutely centered. Right side: 'Become a host' + two equal gray circular buttons (globe, hamburger) — no avatar.",
+    "sticky_subnav": "The ONLY pinned bar: position fixed, 66px, slides down from the top (translate, no fade) once the hero collage (#photos) scrolls fully off. Tabs left (scroll-spy underline), condensed price/rating + fully-rounded Reserve right.",
+    "hero_photo_grid": "1 large (left) + 2x2 (right), 8px gaps, 12px radius, height 28.75rem. Photos come from listing.heroPhotos (owner-curated), NOT the first 5 of the flat list. Clicking a photo opens Photo Tour jumped to that photo's room section; the pill opens it at the top.",
+    "booking_widget": "Two separate cards: promo banner card ABOVE the price card, 24px gap. Sticky top-24 within the content+sidebar grid; un-sticks where the grid ends.",
+    "more_stays_carousel": "One continuous flex strip of all cards translated in px per page (never two strips visible); 5 visible, last page right-aligns to stay full; 0.5s cubic-bezier(0.32,0,0.24,1) slide.",
+    "photo_tour": "Room headings ARE sticky: left column pins below the top bar while its photos scroll, leaves with its section. No divider lines between sections. 2-photo rooms render as one side-by-side pair; when exactly 2 photos remain they pair up instead of large+orphan.",
+    "lightbox": "White backdrop, global 'N of 43' counter, Grip icon returns to tour. Overlay state mirrors to the URL: ?modal=PHOTO_TOUR_SCROLLABLE&modalItem=<index>, restored on load."
+  }
+}

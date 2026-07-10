@@ -1,0 +1,10 @@
+import { chromium } from "playwright";
+const b = await chromium.launch();
+const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+await p.goto("http://localhost:3000/", { waitUntil: "networkidle" });
+const el = p.locator("text=Meet your host").first();
+await el.scrollIntoViewIfNeeded();
+await p.waitForTimeout(300);
+const box = await el.boundingBox();
+await p.screenshot({ path: "scripts/_hb.png", clip: { x: box.x + 30, y: box.y + 55, width: 220, height: 180 } });
+await b.close();
