@@ -1,5 +1,6 @@
 import { fetchListing } from "@/lib/fetch-listing";
 import GalleryProvider from "@/components/GalleryProvider";
+import DatesProvider from "@/components/DatesProvider";
 import TopNav from "@/components/sections/TopNav";
 import StickySubNav from "@/components/sections/StickySubNav";
 import TitleBlock from "@/components/sections/TitleBlock";
@@ -21,6 +22,7 @@ import ThingsToKnow from "@/components/sections/ThingsToKnow";
 import MoreStaysNearby from "@/components/sections/MoreStaysNearby";
 import BookingWidget from "@/components/sections/BookingWidget";
 
+
 export const dynamic = "force-dynamic";
 
 export default async function Page() {
@@ -28,10 +30,10 @@ export default async function Page() {
 
   return (
     <GalleryProvider listing={listing}>
+      <DatesProvider>
       <TopNav />
       <StickySubNav
         price={listing.price}
-        nights={listing.nights}
         rating={listing.rating}
         reviewCount={listing.reviewCount}
       />
@@ -91,6 +93,7 @@ export default async function Page() {
           <MoreStaysNearby items={listing.nearby} />
         </div>
       </main>
+      </DatesProvider>
     </GalleryProvider>
   );
 }

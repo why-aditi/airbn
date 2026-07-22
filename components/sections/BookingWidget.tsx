@@ -1,7 +1,13 @@
+"use client";
+
 import { Tag, ChevronDown, Flag } from "lucide-react";
 import type { Listing } from "@/lib/types";
+import { useDates } from "@/components/DatesProvider";
+
+const fmt = (d: Date | null) => (d ? d.toLocaleDateString("en-US") : "Add date");
 
 export default function BookingWidget({ listing }: { listing: Listing }) {
+  const { sel, nights } = useDates();
   return (
     <div id="booking" className="flex flex-col gap-6">
       {/* promo — its own card above the booking card */}
@@ -20,8 +26,8 @@ export default function BookingWidget({ listing }: { listing: Listing }) {
       <div className="rounded-card border border-border-light p-6 shadow-card">
         {/* price */}
         <div className="mb-4">
-          <span className="text-price font-semibold underline">{listing.price}</span>{" "}
-          <span className="text-secondary">for {listing.nights} nights</span>
+          <span className="text-price font-semibold underline">{listing.price}</span>
+          {nights > 0 && <span className="text-secondary"> for {nights} nights</span>}
         </div>
 
         {/* field group */}
@@ -29,11 +35,11 @@ export default function BookingWidget({ listing }: { listing: Listing }) {
           <div className="grid grid-cols-2">
             <div className="border-r border-border px-3 py-2">
               <div className="text-[10px] font-semibold uppercase">Check-in</div>
-              <div className="text-sm">{listing.checkIn}</div>
+              <div className="text-sm">{fmt(sel.start)}</div>
             </div>
             <div className="px-3 py-2">
               <div className="text-[10px] font-semibold uppercase">Checkout</div>
-              <div className="text-sm">{listing.checkOut}</div>
+              <div className="text-sm">{fmt(sel.end)}</div>
             </div>
           </div>
           <div className="flex items-center justify-between border-t border-border px-3 py-2">

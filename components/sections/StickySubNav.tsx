@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Star } from "lucide-react";
+import { useDates } from "@/components/DatesProvider";
 
 const TABS = [
   { id: "photos", label: "Photos" },
@@ -12,15 +13,14 @@ const TABS = [
 
 export default function StickySubNav({
   price,
-  nights,
   rating,
   reviewCount,
 }: {
   price: string;
-  nights: number;
   rating: number;
   reviewCount: number;
 }) {
+  const { nights } = useDates();
   const [visible, setVisible] = useState(false);
   const [active, setActive] = useState("photos");
 
@@ -74,7 +74,8 @@ export default function StickySubNav({
         <div className="flex items-center gap-4">
           <div className="text-right text-sm">
             <div className="font-semibold">
-              {price} <span className="font-normal text-secondary">for {nights} nights</span>
+              {price}
+              {nights > 0 && <span className="font-normal text-secondary"> for {nights} nights</span>}
             </div>
             <div className="flex items-center justify-end gap-1 text-secondary">
               <Star size={12} className="fill-primary text-primary" /> {rating} · {reviewCount} reviews

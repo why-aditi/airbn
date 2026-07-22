@@ -2,35 +2,27 @@
 
 import { useState } from "react";
 import { ChevronLeft, ChevronRight, Keyboard } from "lucide-react";
+import { useDates, isDisabled, type Sel } from "@/components/DatesProvider";
 
 // ponytail: hand-rolled two-month range picker on native Date — no date lib.
 const WEEKDAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
-// Anchor to the spec's window; unavailable dates shown muted.
-const MIN = new Date(2026, 9, 1); // 1 Oct 2026
-const UNAVAILABLE = new Set(
-  [18, 19, 20, 21].map((d) => new Date(2026, 10, d).toDateString()), // Nov 18–21
-);
-
-type Sel = { start: Date | null; end: Date | null };
-
 function sameDay(a: Date, b: Date) {
   return a.toDateString() === b.toDateString();
-}
-function isDisabled(d: Date) {
-  return d < MIN || UNAVAILABLE.has(d.toDateString());
 }
 
 function Month({
   year,
   month,
   sel,
+  maxEnd,
   onPick,
 }: {
   year: number;
   month: number;
   sel: Sel;
+  maxEnd: Date | null;
   onPick: (d: Date) => void;
 }) {
   const first = new Date(year, month, 1);
@@ -54,7 +46,9 @@ function Month({
       <div className="grid grid-cols-7">
         {cells.map((d, i) => {
           if (!d) return <div key={i} />;
-          const disabled = isDisabled(d);
+          // While picking a checkout, dates past the next blocked date are
+          // unreachable (the range would span blocked nights).
+          const disabled = isDisabled(d) || (maxEnd !== null && d > maxEnd);
           const isStart = sel.start && sameDay(d, sel.start);
           const isEnd = sel.end && sameDay(d, sel.end);
           const inRange =
@@ -91,35 +85,17 @@ function Month({
   );
 }
 
-function nights(sel: Sel) {
-  if (!sel.start || !sel.end) return 0;
-  return Math.round((+sel.end - +sel.start) / 86400000);
-}
-
 const fmt = (d: Date) =>
   `${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)} ${d.getFullYear()}`;
 
 export default function Calendar({ city }: { city: string }) {
   const [offset, setOffset] = useState(0);
-  const [sel, setSel] = useState<Sel>({
-    start: new Date(2026, 9, 18),
-    end: new Date(2026, 9, 23),
-  });
+  const { sel, pick, clear, nights: n, maxEnd } = useDates();
 
   const base = new Date(2026, 9 + offset, 1);
   const leftY = base.getFullYear();
   const leftM = base.getMonth();
   const right = new Date(leftY, leftM + 1, 1);
-
-  function pick(d: Date) {
-    setSel((s) => {
-      if (!s.start || (s.start && s.end)) return { start: d, end: null };
-      if (d < s.start) return { start: d, end: null };
-      return { start: s.start, end: d };
-    });
-  }
-
-  const n = nights(sel);
 
   return (
     <div>
@@ -147,8 +123,8 @@ export default function Calendar({ city }: { city: string }) {
         >
           <ChevronRight size={18} />
         </button>
-        <Month year={leftY} month={leftM} sel={sel} onPick={pick} />
-        <Month year={right.getFullYear()} month={right.getMonth()} sel={sel} onPick={pick} />
+        <Month year={leftY} month={leftM} sel={sel} maxEnd={maxEnd} onPick={pick} />
+        <Month year={right.getFullYear()} month={right.getMonth()} sel={sel} maxEnd={maxEnd} onPick={pick} />
       </div>
 
       <div className="mt-4 flex items-center justify-between">
@@ -156,7 +132,7 @@ export default function Calendar({ city }: { city: string }) {
           <Keyboard size={16} />
         </button>
         <button
-          onClick={() => setSel({ start: null, end: null })}
+          onClick={clear}
           className="font-semibold underline"
         >
           Clear dates
